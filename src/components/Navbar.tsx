@@ -14,15 +14,20 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
+  const isSubPage = pathname === '/portal' || pathname === '/appointment' || pathname === '/doctor';
+
   useEffect(() => {
-    if (pathname === '/portal') return;
+    if (isSubPage) {
+      setScrolled(true);
+      return;
+    }
     const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [pathname]);
+  }, [isSubPage]);
 
   useEffect(() => {
-    if (pathname === '/portal') return;
+    if (isSubPage) return;
     const sections = NAV_LINKS.map((l) => l.href.slice(1));
     const observer = new IntersectionObserver(
       (entries) => {
@@ -37,16 +42,16 @@ export default function Navbar() {
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
-  }, [pathname]);
+  }, [isSubPage]);
 
   // Prevent body scroll when mobile menu is open
   useEffect(() => {
-    if (pathname === '/portal') return;
+    if (isSubPage) return;
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
-  }, [mobileOpen, pathname]);
+  }, [mobileOpen, isSubPage]);
 
-  if (pathname === '/portal') return null;
+  if (pathname === '/portal' || pathname === '/doctor') return null;
 
   return (
     <>
@@ -143,7 +148,21 @@ export default function Navbar() {
               <ShieldCheck className="w-4 h-4" />
               Patient Portal
             </a>
-            <a href="#contact" className="btn-primary !py-2.5 !px-6 !text-[13px] !rounded-xl">
+            <a
+              href="/doctor"
+              className={cn(
+                'flex items-center gap-1.5 text-[13px] font-semibold transition-colors duration-300 focus-visible:outline-none px-3 py-2 rounded-lg',
+                scrolled
+                  ? 'text-slate-500 hover:text-teal-600 hover:bg-teal-50/50'
+                  : 'text-white/60 hover:text-white hover:bg-white/[0.05]'
+              )}
+            >
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+              </svg>
+              Doctor Portal
+            </a>
+            <a href="/appointment" className="btn-primary !py-2.5 !px-6 !text-[13px] !rounded-xl">
               Book Now
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
@@ -225,7 +244,17 @@ export default function Navbar() {
                   Secure Patient Portal
                 </a>
                 <a
-                  href="#contact"
+                  href="/doctor"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2.5 text-sm font-semibold text-white/50 hover:text-teal-400 transition-colors"
+                >
+                  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+                  </svg>
+                  Doctor Portal
+                </a>
+                <a
+                  href="/appointment"
                   onClick={() => setMobileOpen(false)}
                   className="btn-primary w-full justify-center"
                 >

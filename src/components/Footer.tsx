@@ -6,7 +6,7 @@ import { NAV_LINKS, SITE_CONFIG } from '@/constants';
 
 export default function Footer() {
   const pathname = usePathname();
-  if (pathname === '/portal') return null;
+  if (pathname === '/portal' || pathname === '/doctor') return null;
 
   return (
     <footer 

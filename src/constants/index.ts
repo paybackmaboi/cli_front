@@ -284,3 +284,40 @@ export const CONDITIONS = [
     symptoms: ['Burning leg pain', 'Shooting pain from back to foot', 'Weakness in affected leg', 'Pain worsened by sitting'],
   },
 ];
+
+// ── Appointment Booking ──────────────────────────────────────
+
+export const PROVIDER = {
+  name: 'Dr. Jeffrey P. Johnson, MD',
+  title: 'Fellowship-Trained Neurosurgeon',
+  note: 'Appointments in PST',
+};
+
+/** Base time slots generated per day (9 AM – 4 PM, every 20 min) */
+export const BASE_TIME_SLOTS: string[] = [
+  '9:00 AM', '9:20 AM', '9:40 AM',
+  '10:00 AM', '10:20 AM', '10:40 AM',
+  '11:00 AM', '11:20 AM', '11:40 AM',
+  '1:00 PM', '1:20 PM', '1:40 PM',
+  '2:00 PM', '2:20 PM', '2:40 PM',
+  '3:00 PM', '3:20 PM', '3:40 PM',
+  '4:00 PM',
+];
+
+/**
+ * Seed availability — some slots intentionally removed to simulate
+ * a partially-booked schedule. Keyed by day-of-week index (0=Mon).
+ */
+export const SLOT_BLACKOUTS: Record<number, string[]> = {
+  0: ['9:00 AM', '10:00 AM', '1:00 PM'],          // Mon — a few taken
+  1: ['9:20 AM', '11:00 AM', '2:00 PM', '3:00 PM'], // Tue
+  2: ['9:00 AM', '9:20 AM', '9:40 AM', '1:40 PM'], // Wed — morning busy
+  3: [],                                             // Thu — wide open
+  4: ['9:00 AM', '10:00 AM', '10:20 AM', '11:00 AM', '11:20 AM', '11:40 AM', '3:40 PM', '4:00 PM'], // Fri — limited
+};
+
+export const APPOINTMENT_STEPS = [
+  'Appointment Details',
+  'Contact Info',
+  'Insurance Info',
+];

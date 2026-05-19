@@ -76,7 +76,7 @@ export default function Hero() {
             {/* Premium CTA Panel */}
             <div className="flex flex-col sm:flex-row gap-4 pt-2">
               <a 
-                href="#contact" 
+                href="/appointment" 
                 className="group inline-flex items-center justify-center gap-2 px-8 py-4.5 bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-white font-bold rounded-2xl transition-all duration-300 shadow-lg shadow-teal-500/25 hover:shadow-xl hover:shadow-teal-500/40 hover:-translate-y-1 active:scale-98 text-base"
               >
                 Request Appointment
